@@ -1,2 +1,5 @@
 This project gave me a much deeper understanding of why software debouncing is necessary in embedded systems. Before implementing it, I knew that push buttons could bounce, but I didn't fully appreciate how a single press could generate multiple interrupts and cause unpredictable behavior. Building this project made that concept much more practical.
 One of the biggest lessons I learned is that an interrupt should respond to an event as quickly as possible. Instead of placing a delay inside the EXTI interrupt, I used the interrupt only to detect the button press, disable further interrupts, and start the SysTick timer. This keeps the interrupt service routine short and allows the processor to remain responsive.
+Using the SysTick timer also helped me understand how hardware timers can replace software delay loops. Rather than blocking the CPU with a delay, SysTick waits for 20 ms independently, after which the button state is checked again. If the button is still pressed, the press is accepted as valid; otherwise, it is ignored as switch bounce.
+
+![Neat Breadboard Electronics Setup](images/Neat%20Breadboard%20Electronics%20Setup.png)
