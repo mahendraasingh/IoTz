@@ -1,0 +1,1 @@
+This project gave me a much deeper understanding of why software debouncing is necessary in embedded systems. Before implementing it, I knew that push buttons could bounce, but I didn't fully appreciate how a single press could generate multiple interrupts and cause unpredictable behavior. Building this project made that concept much more practical.
