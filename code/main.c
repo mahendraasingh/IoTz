@@ -12,3 +12,6 @@ int main(void){
 	// Configuring PA5 as Output
 	GPIOA->MODER &= ~(3 << (5 * 2));
 	GPIOA->MODER |=  (1 << (5 * 2));
+
+	// Configuring PB0 as Input
+	GPIOB->MODER &= ~(3 << (0 * 2));
