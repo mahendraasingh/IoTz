@@ -8,3 +8,7 @@ int main(void){
 	RCC->AHB1ENR |= (1 << 0);      // GPIOA
 	RCC->AHB1ENR |= (1 << 1);      // GPIOB
 	RCC->APB2ENR |= (1 << 14);     // SYSCFG
+
+	// Configuring PA5 as Output
+	GPIOA->MODER &= ~(3 << (5 * 2));
+	GPIOA->MODER |=  (1 << (5 * 2));
