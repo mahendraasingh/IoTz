@@ -15,3 +15,7 @@ int main(void){
 
 	// Configuring PB0 as Input
 	GPIOB->MODER &= ~(3 << (0 * 2));
+
+	// Enable Internal Pull-Up
+	GPIOB->PUPDR &= ~(3 << (0 * 2));
+	GPIOB->PUPDR |=  (1 << (0 * 2));
