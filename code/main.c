@@ -28,3 +28,6 @@ int main(void){
 	EXTI->IMR  |= (1 << 0);
 	EXTI->FTSR |= (1 << 0);
 	EXTI->RTSR &= ~(1 << 0);
+
+	// Clear any Pending Interrupt
+	EXTI->PR = (1 << 0);
