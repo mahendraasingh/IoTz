@@ -19,3 +19,7 @@ int main(void){
 	// Enable Internal Pull-Up
 	GPIOB->PUPDR &= ~(3 << (0 * 2));
 	GPIOB->PUPDR |=  (1 << (0 * 2));
+
+	// Configure EXTI0 to PB0
+	SYSCFG->EXTICR[0] &= ~(0xF << 0);
+	SYSCFG->EXTICR[0] |=  (1 << 0);
