@@ -26,3 +26,5 @@ int main(void){
 
 	// Configure EXTI
 	EXTI->IMR  |= (1 << 0);
+	EXTI->FTSR |= (1 << 0);
+	EXTI->RTSR &= ~(1 << 0);
