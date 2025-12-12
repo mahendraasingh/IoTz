@@ -23,3 +23,6 @@ int main(void){
 	// Configure EXTI0 to PB0
 	SYSCFG->EXTICR[0] &= ~(0xF << 0);
 	SYSCFG->EXTICR[0] |=  (1 << 0);
+
+	// Configure EXTI
+	EXTI->IMR  |= (1 << 0);
