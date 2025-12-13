@@ -34,3 +34,6 @@ int main(void){
 
 	// Enable EXTI0 Interrupt
 	NVIC_EnableIRQ(EXTI0_IRQn);
+
+	// Configure SysTick for 20 ms
+	SysTick->LOAD = 320000 - 1;
