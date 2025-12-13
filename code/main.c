@@ -31,3 +31,6 @@ int main(void){
 
 	// Clear any Pending Interrupt
 	EXTI->PR = (1 << 0);
+
+	// Enable EXTI0 Interrupt
+	NVIC_EnableIRQ(EXTI0_IRQn);
