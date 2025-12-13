@@ -41,3 +41,9 @@ int main(void){
 
 	// Processor Clock
 	SysTick->CTRL |= (1 << 2);
+
+	// Enable SysTick Interrupt
+	SysTick->CTRL |= (1 << 1);
+
+	// Keep Counter Disabled
+	SysTick->CTRL &= ~(1 << 0);
