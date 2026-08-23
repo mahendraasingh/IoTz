@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Scheduler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <div class="brand">
+        <span class="brand-icon">📅</span>
+        <div>
+          <h1>Post Scheduler</h1>
+          <p class="tagline">Plan, schedule &amp; manage your posts</p>
+        </div>
+      </div>
+      <div class="nav">
+        <button id="prevBtn" class="icon-btn" title="Previous month">‹</button>
+        <button id="todayBtn" class="btn">Today</button>
+        <button id="nextBtn" class="icon-btn" title="Next month">›</button>
+        <h2 id="monthLabel" class="month-label">Month</h2>
+      </div>
+      <div class="toolbar-right">
+        <div class="stats">
+          <span class="stat"><span id="statMonth">0</span> this month</span>
+          <span class="stat published"><span id="statPublished">0</span> published</span>
+          <span class="stat draft"><span id="statDrafts">0</span> drafts</span>
+        </div>
+        <button id="newPostBtn" class="btn primary">+ New Post</button>
+      </div>
+    </header>
+
+    <div class="calendar">
+      <div class="weekdays" id="weekdays"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="hint-bar">
+      Click a day to create a post · Drag a post chip to another day to reschedule · Click a chip to edit
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">New Post</h3>
+        <button id="modalClose" class="icon-btn">✕</button>
+      </div>
+      <form id="postForm">
+        <label>
+          Title
+          <input type="text" id="titleInput" maxlength="60" required placeholder="Post title">
+        </label>
+        <label>
+          Content
+          <textarea id="contentInput" rows="3" maxlength="500" placeholder="Write something..."></textarea>
+        </label>
+        <div class="form-row">
+          <label>
+            Date
+            <input type="date" id="dateInput" required>
+          </label>
+          <label>
+            Time
+            <input type="time" id="timeInput" required>
+          </label>
+        </div>
+        <label>
+          Platform
+          <select id="platformInput">
+            <option value="instagram">Instagram</option>
+            <option value="twitter">Twitter / X</option>
+            <option value="facebook">Facebook</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="blog">Blog</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select id="statusInput">
+            <option value="scheduled">Scheduled</option>
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="deleteBtn" class="btn danger" hidden>Delete</button>
+          <div class="modal-actions-right">
+            <button type="button" id="cancelBtn" class="btn">Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
